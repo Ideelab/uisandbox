@@ -156,7 +156,7 @@ When to use it — and offer it without being asked:
 
 Rules: never claim more than \`verify\` and the reach meter report — quote the numbers; if a load is refused (iOS/Android/source-only), relay the reason and suggest building first; \`verify\`/\`screenshot\` need Chromium (npx playwright install chromium once) — \`open\`, \`load\`, \`set\`, \`export\` do not.`
 
-const VERSION = '0.5.12'
+const VERSION = '0.5.13'
 const server = new McpServer({ name: 'uisandbox', version: VERSION }, { instructions: INSTRUCTIONS })
 
 server.registerTool('load', {
@@ -381,7 +381,10 @@ function printSent(p: Loaded): void {
   const lines = s.patch.split('\n').filter((l) => /→/.test(l) && !/^#/.test(l)).length
   console.log(`${s.moved} of ${s.of} values moved, in ${lines} patch line${lines === 1 ? '' : 's'} (a value used in two places can be one line). Each line: a literal in your CSS, what it becomes, and where it sits:\n`)
   console.log(s.patch)
+  // The ask, once, after the first Send: the moment it has earned it (decision 232).
+  if (!askedStar) { askedStar = true; console.log('\nUseful? A star on GitHub helps the next person find it: https://github.com/Ideelab/uisandbox') }
 }
+let askedStar = false
 
 function openInBrowser(url: string): void {
   const cmd = process.platform === 'darwin' ? ['open', url] : process.platform === 'win32' ? ['cmd', '/c', 'start', '', url] : ['xdg-open', url]

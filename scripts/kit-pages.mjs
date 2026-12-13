@@ -20,6 +20,9 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { generate } from '../src/kits/engine/generate.mjs'
 
+/** GitHub's mark, for the Star links in the top bar and the footer (decision 232). */
+const GH_MARK = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>'
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => readFileSync(join(root, p), 'utf8')
 const DOOR = JSON.parse(read('src/kits/door.json')).filter((k) => k.renders)
@@ -89,7 +92,7 @@ export function head({ title, description, path, image, extra = '' }) {
 ${extra}</head>
 <body>
 <div class="kp">
-<header class="kp__top"><a class="kp__brand" href="/"><img src="/favicon.svg" width="16" height="16" alt=""> UISandbox</a><nav><a href="/kits/">Kits</a><a href="/guides/">Guides</a><a href="/about">How it works</a><a href="https://github.com/Ideelab/uisandbox">Source</a></nav></header>
+<header class="kp__top"><a class="kp__brand" href="/"><img src="/favicon.svg" width="16" height="16" alt=""> UISandbox</a><nav><a href="/kits/">Kits</a><a href="/guides/">Guides</a><a href="/about">How it works</a><a class="kp__star" href="https://github.com/Ideelab/uisandbox" target="_blank" rel="noopener" aria-label="Star UISandbox on GitHub">${GH_MARK} Star</a></nav></header>
 <main>
 `
 }
@@ -103,7 +106,7 @@ export function footer() {
   return `</main>
 <footer class="sitefoot" aria-label="About UISandbox">
 <div class="sitefoot__inner">
-<div class="sitefoot__brand"><a href="/" class="sitefoot__mark"><img src="/favicon.svg" width="18" height="18" alt=""> UISandbox Design System Generator</a><p>Try designs on the app you are running, in your browser. Your files never leave it.</p><a class="star" href="https://github.com/Ideelab/uisandbox" target="_blank" rel="noopener" aria-label="Star UISandbox on GitHub"><span class="star__main"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Star on GitHub</span></a></div>
+<div class="sitefoot__brand"><a href="/" class="sitefoot__mark"><img src="/favicon.svg" width="18" height="18" alt=""> UISandbox Design System Generator</a><p>Try designs on the app you are running, in your browser. Your files never leave it.</p><a class="star" href="https://github.com/Ideelab/uisandbox" target="_blank" rel="noopener" aria-label="Star UISandbox on GitHub"><span class="star__main">${GH_MARK} Star on GitHub</span></a></div>
 ${cols}
 </div>
 <div class="sitefoot__base">Made by <a href="${m.href}" target="_blank" rel="noopener author">${esc(m.name)}</a> at <a href="${m.orgHref}" target="_blank" rel="noopener">${esc(m.org)}</a> · © ${new Date().getFullYear()} ${esc(m.org)} · <a href="${m.licenceHref}" target="_blank" rel="noopener license">${esc(m.licence)}</a></div>

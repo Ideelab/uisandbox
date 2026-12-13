@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Link2, Moon, Send, Sun } from 'lucide-react'
 import DOOR from '../kits/door.json'
+import { StarAsk } from './StarButton'
 import type { KitId } from '../kits/engine/detect.mjs'
 
 const KITS = DOOR.filter((k) => k.renders)
@@ -168,7 +169,7 @@ export function SendButton({ to, onSend }: { to: 'agent' | 'terminal'; onSend: (
       <button type="button" className="btn btn--primary btn--sm" onClick={() => void send()} disabled={state === 'sending'} title={to === 'terminal' ? 'Print what you turned, and the patch, in the terminal' : 'Hand what you turned, and the patch, back to your agent'}>
         {state === 'sent' ? <Check size={14} /> : <Send size={14} />} {to === 'terminal' ? 'Send to the terminal' : 'Send to your agent'}
       </button>
-      {note && <span className="ebar__pop" role="status">{note}</span>}
+      {note && <span className="ebar__pop" role="status">{note}{state === 'sent' && <StarAsk />}</span>}
     </span>
   )
 }

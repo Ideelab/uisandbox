@@ -40,7 +40,7 @@ const body = `<div class="about-pre">
 <h2>From your terminal, or from your agent</h2>
 <p>The same engine runs as an MCP server and as a Claude Code skill. Add it with <code>claude mcp add uisandbox -- npx -y uisandbox-mcp@latest</code> and say "open this app in UISandbox". <a href="/mcp/">The MCP server and its tools</a>.</p>
 <h2>Who made this</h2>
-<p>Alexander Kaan at Ideelab. Every decision, including the ones that were undone, is in the repo's notes. MIT licensed.</p>
+<p>Alexander Kaan at Ideelab. Every decision, including the ones that were undone, is in the repo's notes. MIT licensed. If it saved you an afternoon, <a href="https://github.com/Ideelab/uisandbox">a star on GitHub</a> is how the next person finds it.</p>
 <p><a href="/">The editor</a> · <a href="/guides/">Guides</a> · <a href="/kits/">UI kits</a> · <a href="https://github.com/Ideelab/uisandbox">Source</a></p>
 </div>`
 

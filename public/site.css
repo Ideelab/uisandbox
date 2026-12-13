@@ -86,6 +86,11 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .kp__top nav a { color: var(--app-fg-muted); }
 .kp__top nav a:hover { color: var(--app-fg); }
 .kp__top nav a { white-space: nowrap; }
+/* Star, the last item of the top bar (decision 232): the one thing this site asks for. */
+.kp__top nav a.kp__star { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-surface); color: var(--app-fg); font-weight: 600; }
+.kp__top nav a.kp__star:hover { border-color: var(--app-fg-muted); }
+.kp__top nav { align-items: center; }
+@media (max-width: 420px) { .kp__top nav { gap: 10px; } .kp__top nav a.kp__star { padding: 0 8px; } }
 @media (max-width: 480px) { .kp__top { padding: 0 14px; gap: 10px; } .kp__top nav { gap: 12px; } }
 .kp main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 48px 24px 0; font-size: 15px; line-height: 1.6; }
 .kp main h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }

@@ -4355,3 +4355,27 @@ react-virtualized 100/100/100 (180 el., all runtime inline styles tokenised).
       is the maker's to write; awesome-design-systems lists organisations'
       design systems, not tools, so it is skipped.
     New test in guidePages.test.ts: exactly one key file, holding its name.
+
+232. **A GitHub star is the conversion, so the site asks for one where it is
+    seen and when it has been earned.** Since the homepage became the editor
+    with a kit loaded, the top bar's Star (decision
+    125: on the intake only) was never on screen; the ask lived in the
+    footer and in the stage foot's "Useful? Star it" chip (decision 127).
+    - Star is in the top bar on every screen, before Open your local app or
+      Back to the kits. This undoes the part of 125 that kept the bar to the
+      work once a project is open: the bar has room, and the ask costs one
+      button. At 420px and below it keeps the mark and drops the word (the
+      bar measured 375px with nothing clipped).
+    - The count shows from 100 stars on. Below that a number reads as
+      "nobody uses this" louder than the button reads as "star it"; the
+      request and its one-hour cache stay as they were.
+    - The ask after something worked, in one quiet line ("Useful? A star on
+      GitHub helps the next person find it."): under the export buttons once
+      Copy for your AI or a zip went home, in Send's note once it was sent,
+      and once in the terminal after `npx uisandbox-mcp open`'s first Send
+      (uisandbox-mcp 0.5.13). Not in what the MCP tools return: an agent
+      relaying a star request to its user is spam.
+    - The static pages' top bar ends in a Star button where it read Source,
+      and How it works (the dialog and dist/about.html) closes on the ask.
+    No test changed; the kit and guide pages were regenerated, and their
+    currency test holds them.

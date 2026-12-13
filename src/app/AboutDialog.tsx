@@ -10,6 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { Lock, X } from 'lucide-react'
+import { StarButton } from './StarButton'
 import { InstallLine } from './InstallLine'
 import { Mark } from './Mark'
 
@@ -129,6 +130,8 @@ export function AboutDialog({ section, onClose }: { section?: string; onClose: (
           <section className="landing__sec landing__sec--quiet">
             <h2>Who made this</h2>
             <p>I'm <a href="https://github.com/AlexanderKaan" target="_blank" rel="noopener">Alexander Kaan</a>, and I build open-source tooling for user interfaces. UISandbox grew out of the design system generator I made before it: I could hand somebody a finished kit, but I could not show them their own app in it. Every decision, including the ones I had to undo, is in the repo's <a href="https://github.com/Ideelab/uisandbox/blob/main/notes/decisions.md" target="_blank" rel="noopener">notes</a>. It's <a href="https://github.com/Ideelab/uisandbox" target="_blank" rel="noopener">MIT</a>, and issues and pull requests are welcome.</p>
+            <p>If it saved you an afternoon, a star on GitHub is how the next person finds it.</p>
+            <p><StarButton label="Star on GitHub" /></p>
           </section>
             </div>
           </details>

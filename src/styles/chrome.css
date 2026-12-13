@@ -637,6 +637,13 @@ kbd { font: 11px ui-monospace, Menlo, monospace; padding: 1px 5px; border: 1px s
 .star__main { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
 .star__count { display: inline-flex; align-items: center; padding: 0 9px; border-left: 1px solid var(--app-border); background: var(--app-hover); font-variant-numeric: tabular-nums; font-weight: 600; }
 @media (max-width: 560px) { .star__count { display: none; } }
+/* A phone: the top bar's Star keeps the mark, the word goes. */
+@media (max-width: 420px) { .app__group .star__label { display: none; } .app__group .star__main { padding: 0 7px; } }
+/* The ask after an export or a Send (decision 232). */
+.starask { display: block; font-size: 12.5px; line-height: 1.5; color: var(--app-fg-muted); }
+.starask a { color: var(--app-fg); font-weight: 600; }
+.ebar__pop .starask { margin-top: 6px; }
+.exp__home .starask { margin-top: 10px; }
 
 /* === The footer: one line, muted, on the intake and the stage === */
 .intake > .foot { width: 100vw; margin: 36px -24px 0; }

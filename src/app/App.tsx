@@ -785,7 +785,11 @@ function Editor() {
             1 | 6 over the screen, the knobs, and these two. */}
         <span className="app__spacer" />
         <div className="app__group">
-          {!loaded && <><McpButton /><StarButton /></>}
+          {/* Star on every screen (decision 232): a GitHub star is what this
+              site asks for, and since the homepage is the editor with a kit
+              loaded, the old place (the intake only) was never seen. */}
+          {!loaded && <McpButton />}
+          <StarButton />
           {loaded && <>
             {loaded.kit
               ? <ConnectMenu carry={kitCarry?.token} onOther={() => { setLooksOpen(false); setBringOpen(true) }} />

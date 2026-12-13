@@ -24,6 +24,7 @@ import type { RoleValues } from '../kits/engine/generate.mjs'
 import { kitExport, kitPackage } from '../kits/kitExport'
 import { knobLabel } from '../state/carry'
 import { SendButton, ShareButton } from './EditorBar'
+import { StarAsk } from './StarButton'
 import { LAYOUT_DONTS, type Tell } from '../sandbox/tells'
 import { pinToBuild, lightDeclarations } from '../kits/pin'
 import type { KitId } from '../kits/engine/detect.mjs'
@@ -491,6 +492,8 @@ export function ExportDialog({ cfg, base, table, vars, projectName, kitDoorName,
   // next step is their AI. The prompt carries the design system whole, so it
   // works pasted into any of them, not only the ones the MCP server reaches.
   const [aiCopied, setAiCopied] = useState(false)
+  // Something went home: the moment to ask for a star (decision 232).
+  const [tookHome, setTookHome] = useState(false)
   const copyForAi = async () => {
     const design = items.find((i) => i.id === 'design-md')?.make() ?? ''
     const skill = items.find((i) => i.id === 'skill-md')?.make()
@@ -511,7 +514,7 @@ export function ExportDialog({ cfg, base, table, vars, projectName, kitDoorName,
       ...(skill ? ['', '--- SKILL.md ---', skill] : []),
     ].join('\n')
     await navigator.clipboard.writeText(prompt)
-    setAiCopied(true); setTimeout(() => setAiCopied(false), 2400)
+    setAiCopied(true); setTookHome(true); setTimeout(() => setAiCopied(false), 2400)
   }
   const item = items.find((i) => i.id === active)
   const dest = item ? dests.find((d) => d.ids.includes(item.id)) : undefined
@@ -523,6 +526,7 @@ export function ExportDialog({ cfg, base, table, vars, projectName, kitDoorName,
     a.download = name
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+    setTookHome(true)
   }
   // The design system and the skill, as one zip: what a kit is exported as.
   const downloadKit = () => {
@@ -610,6 +614,7 @@ export function ExportDialog({ cfg, base, table, vars, projectName, kitDoorName,
                     : 'The changed files and every format, to apply by hand.'}</span>
                 </div>
               </div>
+              {tookHome && <StarAsk />}
               {!send && <p className="exp__homenote">Works in Claude Code, Cursor, Codex, Lovable and v0. To send it straight in, run <code>npx uisandbox-mcp@latest open</code> in your project.</p>}
             </div>
             <div className="exp__stats">
