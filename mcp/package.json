@@ -1,7 +1,7 @@
 {
   "name": "uisandbox-mcp",
   "version": "0.5.13",
-  "description": "UISandbox as an MCP server: open the real sandbox in your browser with your built web app loaded, turn its own knobs, verify 1:1, export CSS/patch/tokens/Swift/Android. Play with your app's design, right in the browser: nothing is sent to a server, and closing the tab undoes all of it.",
+  "description": "Try designs on the web app you are running: it opens live in your browser, six looks and every knob, and your agent or terminal gets the patch. MCP server and CLI. Your files stay on your machine. MIT.",
   "type": "module",
   "bin": {
     "uisandbox-mcp": "dist/server.mjs"

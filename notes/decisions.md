@@ -4379,3 +4379,16 @@ react-virtualized 100/100/100 (180 el., all runtime inline styles tokenised).
       and How it works (the dialog and dist/about.html) closes on the ask.
     No test changed; the kit and guide pages were regenerated, and their
     currency test holds them.
+
+233. **The registry says what the site says.** A directory that mirrors the
+    official MCP registry (Serverdex) still showed "Play with your app's
+    design in the browser: load a build, turn the knobs, export the code.",
+    the claim from before decision 225. `mcp/server.json` is its source, so
+    the line is changed there and not per directory: "Try designs on the web
+    app you are running, live in your browser, and get the patch back." (89
+    of the registry's 100 characters). The npm description follows, and is
+    201 characters now: npm had cut the old one off mid-word. The npm README
+    and the plugin marketplace open on the same claim, and so do the
+    release notes from here on. Goes out with 0.5.13.
+    Serverdex itself is not claimed: the claim costs a followed link from
+    this site, and its link back is nofollow.

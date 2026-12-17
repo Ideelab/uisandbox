@@ -5,7 +5,7 @@
     "url": "https://github.com/AlexanderKaan"
   },
   "metadata": {
-    "description": "UISandbox: play with your app's design, right in the browser.",
+    "description": "UISandbox: try designs on the app you are running, live in your browser.",
     "homepage": "https://uisandbox.org"
   },
   "plugins": [

@@ -1,6 +1,6 @@
 # UISandbox MCP server
 
-Play with your app's design, right in the browser, from your agent or your terminal. The same engine [uisandbox.org](https://uisandbox.org) runs, as tools: no second implementation. Open the real sandbox with your app in it, let the user turn the knobs, and get back what they turned and the patch.
+Try designs on the web app you are running, from your agent or your terminal. The same engine [uisandbox.org](https://uisandbox.org) runs, as tools: no second implementation. Open the real sandbox with your app in it, let the user turn the knobs, and get back what they turned and the patch.
 
 ```bash
 npx uisandbox-mcp@latest                          # the published package (stdio); add it to your client as below
